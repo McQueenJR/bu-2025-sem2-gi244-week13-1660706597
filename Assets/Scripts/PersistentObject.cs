@@ -9,9 +9,21 @@ public class PersistentObject : MonoBehaviour
     private string instancePrivateDebugText = "instance private";
     public string instancePublicDebugText = "instance public";
 
+    private static PersistentObject staicInstance = null;
+    public static PersistentObject GetInstance()
+    {
+        return staicInstance;
+    }
     void Awake()
     {
+        if (staicInstance != null)
+        {
+            Destroy(this.gameObject);
+            return;
+        }
         DontDestroyOnLoad(gameObject);
+
+        staicInstance = this;
     }
 
     void Start()
@@ -19,6 +31,8 @@ public class PersistentObject : MonoBehaviour
         staticPublicDebugText = "Hello (public)";
         staticPrivateDebugText = "Hello (private)";
         StartCoroutine(Loop());
+
+        GameSetting.volume = 1;
     }
 
     void Update()
